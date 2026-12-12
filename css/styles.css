@@ -1,0 +1,2835 @@
+/* Portfolio styles. Tokens first, then layout by section. */
+:root {
+  --paper: #e4e4e2;
+  --ink: #1e1e1e;
+  --sec: #555556;
+  --rose: #d2849c;
+  --blush: #fcebe4;
+  --btn: #0b0b0c;
+  --onbtn: #f4f4f3;
+  --rule: rgba(30, 30, 30, 0.28);
+  --night: #202020;
+  --gut: clamp(1.25rem, 3.4vw, 3rem);
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+html {
+  scroll-padding-top: calc(60px + env(safe-area-inset-top, 0px));
+  overflow-x: clip;
+}
+html.io {
+  overflow: hidden;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    400 17px/1.5 Manrope,
+    Georgia,
+    serif;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+img {
+  display: block;
+  max-width: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3 {
+  font-family: "Familjen Grotesk", Georgia, serif;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  margin: 0;
+}
+.lbl {
+  font:
+    400 12px/1.4 "Familjen Grotesk",
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sec);
+}
+.jp {
+  font-family: "Noto Sans JP", sans-serif;
+}
+.wrap {
+  padding: 0 var(--gut);
+  max-width: none;
+  margin: 0 auto;
+  position: relative;
+}
+.w {
+  display: inline-flex;
+  overflow: hidden;
+  padding: 0.12em 0.08em 0.1em;
+  margin: -0.12em -0.08em -0.1em;
+  vertical-align: top;
+}
+.wi {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.in .wi {
+  transform: none;
+}
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(1.5rem + env(safe-area-inset-top, 0px)) var(--gut) 0;
+  transition: opacity 0.8s;
+}
+header b {
+  font:
+    500 26px "Familjen Grotesk",
+    sans-serif;
+  letter-spacing: -0.06em;
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 2.4vw, 2.4rem);
+  font-size: 15px;
+  font-weight: 500;
+}
+nav a {
+  text-decoration: none;
+}
+nav .nb {
+  font:
+    700 12px "Familjen Grotesk",
+    sans-serif;
+  letter-spacing: 0.1em;
+  padding: 1.05rem 1.5rem !important;
+  margin-left: 0.4rem;
+}
+.mn {
+  display: none;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  padding: 0.2rem 0;
+  font:
+    500 15px Manrope,
+    sans-serif;
+  color: var(--ink);
+  cursor: pointer;
+}
+.mp {
+  position: fixed;
+  z-index: 12;
+  top: calc(4.5rem + env(safe-area-inset-top, 0px));
+  right: var(--gut);
+  min-width: 11rem;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 0.6rem 1.1rem;
+  display: grid;
+  gap: 0.3rem;
+}
+.mp[hidden] {
+  display: none;
+}
+.mp a {
+  padding: 0.45rem 0;
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid var(--rule);
+}
+.mp a:last-child {
+  border: 0;
+}
+.io header,
+.io .copy,
+.io .tags {
+  opacity: 0;
+}
+.copy,
+.tags {
+  transition: opacity 0.9s 0.1s;
+}
+.btn {
+  display: inline-block;
+  background: var(--btn);
+  color: var(--onbtn);
+  padding: 1.25rem 1.5rem;
+  text-decoration: none;
+  font:
+    400 12px "Familjen Grotesk",
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+.hero {
+  position: relative;
+  height: auto;
+  min-height: max(100svh, 36rem);
+  overflow: clip;
+  display: grid;
+  align-content: end;
+  padding: 7rem var(--gut) 10svh;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  overflow: hidden;
+}
+.ly {
+  position: absolute;
+  inset: -3rem;
+  will-change: transform;
+}
+.ly > * {
+  position: absolute;
+}
+.ly img {
+  animation: rise 1.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8vh);
+  }
+}
+.sk .ly img,
+.rm .ly img {
+  animation: none;
+}
+.far,
+.mid {
+  inset: 3rem 3rem 3rem 3rem;
+  width: calc(100% - 6rem);
+  height: calc(100% - 6rem);
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+.nl {
+  left: calc(3rem - 3%);
+  top: calc(3rem + 17%);
+  width: 28%;
+  height: auto;
+}
+.nr {
+  left: calc(3rem + 70%);
+  top: calc(3rem + 30%);
+  width: 30%;
+  height: auto;
+}
+.rock {
+  left: 3rem;
+  right: 3rem;
+  top: calc(3rem + 21%);
+  bottom: -21%;
+  width: calc(100% - 6rem);
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 100%;
+  height: 100%;
+}
+.ch {
+  left: 50%;
+  bottom: calc(3rem + 15%);
+  width: clamp(150px, 17vw, 270px);
+  margin-left: calc(clamp(150px, 17vw, 270px) / -2);
+}
+.ch img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  animation: none;
+}
+.ch img:first-child {
+  position: relative;
+}
+.ch .op {
+  opacity: 0;
+}
+.eo .ch .op {
+  opacity: 1;
+}
+.eo .ch .cl {
+  opacity: 0;
+}
+.br {
+  right: calc(3rem - 1.5vw);
+  top: 3rem;
+  width: min(32%, 600px);
+  height: auto;
+}
+.word {
+  left: 0;
+  right: 0;
+  top: calc(3rem + 20svh);
+  text-align: center;
+  font:
+    700 calc(min(25vw, 40svh) * 0.8)/0.8 "Familjen Grotesk",
+    sans-serif;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+  white-space: nowrap;
+  user-select: none;
+  animation: fade 2s 0.2s both;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.lf {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.lf img {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.copy {
+  position: relative;
+  z-index: 5;
+  max-width: min(52rem, 60vw);
+}
+.copy h1 {
+  font-size: clamp(2.4rem, 3.6vw, 4.7rem);
+  max-width: 11em;
+  margin: 1.25rem 0;
+}
+.copy p {
+  max-width: min(40rem, 100vw - 28rem);
+  color: var(--sec);
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.06rem, 1.4vw, 1.25rem);
+}
+.tags {
+  --tw: clamp(17rem, 29vw, 32rem);
+  position: absolute;
+  z-index: 5;
+  right: 1vw;
+  top: calc(20svh + min(25vw, 40svh) * 0.64 + 3.5rem);
+  width: var(--tw);
+  height: calc(var(--tw) * 0.8);
+}
+.tg {
+  position: absolute;
+  width: clamp(2.6rem, 3.6vw, 4rem);
+  transform-origin: 50% 0;
+}
+.tg img {
+  width: 100%;
+  height: auto;
+}
+.tg span {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  transform: translate(-50%, -50%);
+  writing-mode: vertical-rl;
+  font:
+    400 11px/1 "Familjen Grotesk",
+    sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.btn.ar {
+  display: inline-flex;
+  padding: 0;
+}
+.btn.ar span {
+  padding: 1.15rem 1.4rem;
+}
+.btn.ar span + span {
+  border-left: 1px solid rgba(255, 255, 255, 0.28);
+}
+.lg0 {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--btn);
+  color: var(--onbtn) !important;
+  font:
+    700 20px "Familjen Grotesk",
+    sans-serif !important;
+}
+.tbr {
+  position: absolute;
+  left: -6%;
+  top: 0;
+  width: 112%;
+  height: auto;
+  overflow: visible;
+}
+.ldr,
+.ldr2 {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(100% + 14vh);
+  border-radius: 0 0 50% 50%/0 0 14vh 14vh;
+  transition: transform 0.95s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.ldr {
+  z-index: 100;
+  background: #202020;
+  color: #e4e4e2;
+  display: grid;
+  place-items: center;
+  padding-bottom: 14vh;
+}
+.ldr2 {
+  z-index: 99;
+  background: #c9c9c6;
+  transition-delay: 0.07s;
+}
+.ldr.out,
+.ldr2.out {
+  transform: translateY(-102%);
+}
+.ldr__w {
+  font:
+    400 clamp(2.4rem, 5.2vw, 4.6rem)/1.1 "Familjen Grotesk",
+    "Noto Sans JP",
+    "Noto Sans Devanagari",
+    "Noto Sans KR",
+    sans-serif;
+  letter-spacing: -0.04em;
+  opacity: 0;
+  text-align: center;
+}
+.ldr__w.on {
+  opacity: 1;
+  transition: opacity 0.4s;
+}
+.ld .ly img,
+.ld .word {
+  animation-play-state: paused;
+}
+.mist {
+  position: absolute;
+  display: block;
+  background: var(--paper);
+  border-radius: 50%;
+  filter: blur(52px);
+  opacity: 0.8;
+  animation: mdrift 16s ease-in-out infinite alternate;
+}
+.m1 {
+  left: -12%;
+  bottom: 2%;
+  width: 74%;
+  height: 24%;
+}
+.m2 {
+  right: -16%;
+  bottom: 10%;
+  width: 62%;
+  height: 18%;
+  animation-duration: 21s;
+  animation-direction: alternate-reverse;
+  opacity: 0.65;
+}
+@keyframes mdrift {
+  from {
+    transform: translateX(-4vw);
+  }
+  to {
+    transform: translateX(5vw);
+  }
+}
+.skip {
+  position: absolute;
+  z-index: 11;
+  right: var(--gut);
+  bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 0.6rem 1rem;
+  font:
+    400 12px "Familjen Grotesk",
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: none;
+}
+.io .skip {
+  display: block;
+}
+section {
+  position: relative;
+  padding: clamp(6rem, 10vw, 10rem) 0;
+}
+section h2 {
+  font-size: calc(clamp(2rem, 3.9vw, 3.5rem) * 0.88);
+  max-width: 15em;
+  margin: 0.9rem 0 1rem;
+}
+.intro {
+  max-width: 34em;
+  color: var(--sec);
+  margin: 0;
+}
+.wh {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+}
+.wh h2 {
+  margin: 0;
+  font-size: calc(clamp(2rem, 3.9vw, 3.5rem) * 0.86);
+}
+.wh .intro {
+  max-width: 22em;
+  margin: 0.4rem 0 0 auto;
+  font-size: 15px;
+}
+.bw {
+  position: relative;
+  margin-top: 2.2rem;
+}
+.band {
+  width: 100%;
+  height: auto;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.bw.in .band {
+  clip-path: inset(0);
+}
+.bw .rp {
+  position: absolute;
+  left: 6%;
+  top: 4%;
+  width: 9%;
+  opacity: 0.8;
+}
+.passage {
+  position: relative;
+  height: 200svh;
+}
+.passage__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 36rem;
+  overflow-x: clip;
+}
+.tw1 {
+  position: absolute;
+  right: -3vw;
+  top: -2svh;
+  width: min(30vw, 560px);
+  z-index: 3;
+  pointer-events: none;
+}
+.trunk {
+  --tw: max(112vw, 200svh);
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  z-index: 1;
+  width: var(--tw);
+  aspect-ratio: 3168/1344;
+  margin: calc(var(--tw) * -0.2121) 0 0 calc(var(--tw) * -0.5);
+  pointer-events: none;
+}
+.trunk__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.trunk .bloom,
+.trunk .perch,
+.trunk .moss,
+.trunk .sprig {
+  position: absolute;
+  max-width: none;
+  opacity: 0;
+}
+.bloom {
+  aspect-ratio: 376/361;
+}
+.bloom img {
+  position: absolute;
+  height: auto;
+  max-width: none;
+}
+.bloom img:nth-child(1) {
+  left: 26%;
+  top: 21.2%;
+  width: 48%;
+}
+.bloom img:nth-child(2) {
+  left: 10%;
+  top: 10.4%;
+  width: 80%;
+}
+.bloom img:nth-child(3) {
+  left: 0;
+  top: -5%;
+  width: 100%;
+}
+.bloom img:not(:first-child) {
+  opacity: 0;
+}
+.perch {
+  aspect-ratio: 536/478;
+}
+.perch img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.perch img:nth-child(2) {
+  opacity: 0;
+}
+.moss img,
+.sprig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+.work-card {
+  --mat: 0.625rem;
+  --tick: 0.875rem;
+  --cta-h: 3.5rem;
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  right: 6vw;
+  width: min(36vw, 34rem);
+  translate: 0 -46%;
+  display: flex;
+  flex-direction: column;
+  background: rgba(244, 244, 243, 0);
+}
+.passage--l .work-card {
+  right: auto;
+  left: 6vw;
+}
+.rule {
+  position: absolute;
+  z-index: 1;
+  background: var(--ink);
+  pointer-events: none;
+}
+.rt,
+.rb,
+.rm {
+  left: calc(var(--tick) * -1);
+  right: calc(var(--tick) * -1);
+  height: 1px;
+  transform: scaleX(0);
+}
+.rt {
+  top: 0;
+}
+.rb {
+  bottom: 0;
+}
+.rm {
+  bottom: var(--cta-h);
+}
+.rl,
+.rr {
+  top: calc(var(--tick) * -1);
+  bottom: calc(var(--tick) * -1);
+  width: 1px;
+  transform: scaleY(0);
+}
+.rl {
+  left: 0;
+}
+.rr {
+  right: 0;
+}
+.wmedia {
+  position: relative;
+  margin: var(--mat) var(--mat) 0;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+}
+.wi2 {
+  position: absolute;
+  inset: 0;
+  opacity: var(--inkp, 0);
+  filter: grayscale(calc(1 - var(--inkc, 0))) blur(calc((1 - var(--inkp, 0)) * 5px));
+}
+.wi2 .b,
+.wi2 .f {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.lp {
+  position: absolute;
+  left: 21%;
+  top: 11%;
+  width: 58%;
+  height: 56%;
+  border: 0.4rem solid var(--ink);
+  border-bottom-width: 0.7rem;
+  background: var(--paper);
+  padding: 5%;
+  overflow: hidden;
+}
+.lp h3 {
+  font-size: clamp(1.1rem, 2vw, 1.8rem);
+}
+.lp p {
+  margin: 0.5rem 0 0;
+  color: var(--sec);
+  font-size: clamp(0.6rem, 0.9vw, 0.8rem);
+}
+.lp.stg ol {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  font:
+    400 clamp(0.5rem, 0.78vw, 0.78rem)/1.5 "Familjen Grotesk",
+    sans-serif;
+  letter-spacing: 0.03em;
+  color: var(--sec);
+}
+.lp.stg li {
+  border-top: 1px solid var(--rule);
+  padding: 0.3rem 0;
+}
+.lp.sc {
+  padding: 0;
+}
+.lp.sc img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  transition: opacity 0.9s;
+}
+.lb {
+  position: absolute;
+  left: 12%;
+  top: 68%;
+  width: 76%;
+  height: 0.9rem;
+  background: var(--ink);
+  clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%);
+}
+.work-info {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+.wih {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+}
+.ic {
+  display: block;
+  color: var(--ink);
+}
+.wt2 {
+  margin-top: 1rem;
+  font-size: calc(clamp(1.75rem, 2.4vw, 2.5rem) * 0.86);
+  line-height: 1;
+}
+.wt2 .w2 {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-right: 0.25em;
+}
+.wt2 .w2 i {
+  display: block;
+  font-style: normal;
+  transform: translateY(105%);
+  color: var(--rose);
+  transition: color 1.4s 0.3s;
+}
+.wt2 .w2.dn i {
+  color: var(--ink);
+}
+.wd {
+  margin: 0.875rem 0 0;
+  font-size: 0.9375rem;
+  color: #333334;
+  opacity: 0;
+}
+.wtg {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+.wtg li {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid #a8a8a6;
+  font:
+    400 0.75rem "Familjen Grotesk",
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #333334;
+  opacity: 0;
+}
+.work-card__cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--cta-h);
+  padding: 0 1.5rem;
+  font:
+    400 0.75rem "Familjen Grotesk",
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  opacity: 0;
+}
+.passage__air {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+.passage__air > * {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.passage__air img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fly {
+  width: 84px;
+}
+.bfl {
+  width: 64px;
+}
+@media (max-width: 760px) {
+  .passage {
+    height: 165svh;
+  }
+  .trunk {
+    --tw: 260vw;
+    top: 22%;
+  }
+  .work-card,
+  .passage--l .work-card {
+    top: auto;
+    bottom: 3svh;
+    left: var(--gut);
+    right: var(--gut);
+    width: auto;
+    translate: none;
+    --tick: 0.5rem;
+    --mat: 0.5rem;
+  }
+  .wd {
+    display: none;
+  }
+  .tw1 {
+    width: 60vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .passage {
+    height: auto;
+  }
+  .passage__stage {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+  }
+}
+.s {
+  background: #cfcfcc;
+  display: block;
+  height: 14px;
+  margin: 12px 0;
+}
+.ru {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 1.2s cubic-bezier(0.625, 0.05, 0, 1);
+}
+.ru.in {
+  transform: none;
+}
+.ru.b {
+  bottom: 0;
+}
+.ru.t {
+  top: 0;
+}
+#skills h2 {
+  max-width: 7.6em;
+  font-size: calc(clamp(2.2rem, 3.9vw, 3.6rem) * 0.95);
+}
+.sec {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 8vw;
+  align-items: center;
+}
+.sticky {
+  position: sticky;
+  top: 6rem;
+  align-self: start;
+}
+.pd {
+  position: relative;
+  width: 100%;
+  max-width: 15rem;
+  height: 7.5rem;
+  margin: 2.2rem 0 2.6rem;
+}
+.wt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 48%;
+  height: 0;
+  transform: scale(0.8);
+}
+.wt img {
+  position: absolute;
+  left: 0;
+  top: -40%;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.wt.on1 .r1,
+.wt.on2 .r2 {
+  opacity: 0.85;
+}
+.wt.on3 .r3 {
+  opacity: 0.8;
+}
+.wt {
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pt {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 34px;
+  margin-left: -17px;
+  opacity: 0;
+  z-index: 3;
+}
+.pt img {
+  width: 100%;
+}
+.pm {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 34px;
+  margin-left: -17px;
+  opacity: 0;
+  transform: scaleY(-0.5);
+  transform-origin: 50% 0;
+  transition: opacity 1.2s;
+}
+.pm.on {
+  opacity: 0.5;
+}
+.st {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.8rem;
+}
+.st li {
+  padding: 0.4rem 0;
+  opacity: 0.3;
+  font:
+    400 11px "Familjen Grotesk",
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: opacity 0.8s;
+}
+.st li.on {
+  opacity: 1;
+}
+.sl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.sl li {
+  position: relative;
+  padding: 2.4rem 0;
+}
+.sl h3 {
+  font-size: calc(clamp(1.75rem, 2.4vw, 2.5rem) * 0.86);
+  margin: 0.4rem 0 0.5rem;
+}
+.sl p {
+  margin: 0;
+  color: var(--sec);
+  max-width: 30em;
+}
+.pf {
+  background: #f1ebe7;
+  overflow: hidden;
+  padding-bottom: clamp(8rem, 16vw, 15rem);
+}
+.pf:before,
+.pf:after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: #f2cfcb;
+  filter: blur(80px);
+  opacity: 0.75;
+  pointer-events: none;
+}
+.pf:before {
+  left: -12%;
+  top: -26%;
+  width: 70%;
+  height: 70%;
+}
+.pf:after {
+  right: 6%;
+  top: 30%;
+  width: 44%;
+  height: 56%;
+  opacity: 0.5;
+}
+.pg {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 3rem;
+  align-items: start;
+}
+.pg > div:first-child {
+  padding-top: clamp(3rem, 8vw, 8rem);
+  position: relative;
+  z-index: 2;
+}
+.pf .ru {
+  position: relative;
+  margin: 1.5rem 0;
+}
+.fig {
+  display: flex;
+  gap: 3.5rem;
+  margin: 1.8rem 0;
+}
+.fig b {
+  display: block;
+  font:
+    400 clamp(3rem, 5vw, 4.5rem)/1 "Familjen Grotesk",
+    sans-serif;
+  letter-spacing: -0.07em;
+}
+.art {
+  position: relative;
+  width: min(54vw, 1000px);
+  margin-left: auto;
+  margin-right: -6vw;
+  margin-top: -6vw;
+}
+.art > img.tree {
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  transform-origin: 80% 100%;
+}
+.sit {
+  position: absolute;
+  left: 24%;
+  bottom: 9.5%;
+  width: 22%;
+  opacity: 0;
+}
+.sit img {
+  width: 100%;
+}
+.sit .op {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+}
+.sit.o .op {
+  opacity: 1;
+}
+.sit.o .cl {
+  opacity: 0;
+}
+.dk {
+  position: relative;
+  z-index: 2;
+  height: 34vh;
+  margin: -17vh -6vw 0;
+  background: var(--night);
+  filter: blur(36px);
+}
+.ct {
+  --lt: max(18rem, calc(41rem - 27.9vw));
+  --tt: max(21.25rem, calc(27.9vw - 3.5rem));
+  position: relative;
+  z-index: 2;
+  margin-top: -8vh;
+  background: #202020;
+  color: #e4e4e2;
+  padding: 0;
+  overflow: clip;
+}
+.lake {
+  position: relative;
+  margin-top: var(--lt);
+  aspect-ratio: 2400/1045;
+}
+.lake .lk {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.tw {
+  position: absolute;
+  left: 72.08%;
+  top: -8.26%;
+  width: 34%;
+  height: auto;
+  transform-origin: 96.9% 28.54%;
+  z-index: 1;
+  opacity: 0;
+  filter: blur(8px);
+  transition:
+    opacity 1.8s ease,
+    filter 1.8s ease;
+}
+.tw.in {
+  opacity: 1;
+  filter: none;
+}
+.cc {
+  position: absolute;
+  left: 0;
+  top: var(--tt);
+  z-index: 3;
+  padding: 0 var(--gut);
+}
+.cc:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -3rem 40% -3rem 0;
+  background: #202020;
+  opacity: 0.78;
+  filter: blur(46px);
+}
+.cc h2 {
+  max-width: 10em;
+  font-size: calc(clamp(2rem, 3.9vw, 3.5rem) * 0.88);
+  line-height: 1.04;
+  margin: 0;
+}
+.cc p {
+  margin: 1.5rem 0 0;
+  max-width: 32.5rem;
+  color: #c8c8c6;
+  line-height: 1.55;
+}
+.cc .btn {
+  margin-top: 2rem;
+  background: #e4e4e2;
+  color: #0b0b0c;
+}
+.ct :focus-visible {
+  outline-color: #e4e4e2;
+}
+.rpl {
+  position: absolute;
+  left: 0;
+  top: 64.11%;
+  width: 100%;
+  height: 35.89%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.rpl i {
+  position: absolute;
+  height: 1px;
+  background: rgba(228, 228, 226, 0.5);
+  opacity: 0;
+}
+.rv {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+.cc .rv:nth-child(2) {
+  transition-delay: 0.15s;
+}
+.cc .rv:nth-child(3) {
+  transition-delay: 0.3s;
+}
+.ft {
+  position: relative;
+  z-index: 4;
+  margin-top: -3rem;
+  background: #0b0b0c;
+  color: #a8a8a6;
+  padding: 1rem var(--gut) 1.5rem;
+  font-size: 0.9375rem;
+}
+.ft a {
+  color: inherit;
+  text-decoration: none;
+}
+.ft__in {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem clamp(3rem, 8vw, 8rem);
+}
+.ft__id {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+.ft .lg0 {
+  background: #e4e4e2;
+  color: #0b0b0c !important;
+}
+.ft__line {
+  margin: 0;
+  font-weight: 500;
+  color: #e4e4e2;
+}
+.ft .ft__mail {
+  display: inline-block;
+  font-weight: 500;
+  color: #e4e4e2;
+  border-bottom: 1px solid #6b6b69;
+}
+.ft__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem clamp(3rem, 6vw, 5rem);
+}
+.ft ul {
+  list-style: none;
+  margin: 0.875rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+  color: #c8c8c6;
+}
+.ft .lbl {
+  color: #7a7a78;
+}
+.ft__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: clamp(2rem, 4vw, 2.5rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid #333334;
+}
+.ft .ft__small {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ft__small li:not(:last-child):after {
+  content: "·";
+  margin: 0 0.75rem;
+  color: #6b6b69;
+}
+@media (max-width: 599px) {
+  .ct {
+    display: flex;
+    flex-direction: column;
+  }
+  .cc {
+    position: relative;
+    top: auto;
+    order: 1;
+    padding-top: 9rem;
+  }
+  .lake {
+    order: 2;
+    margin-top: 2rem;
+    aspect-ratio: auto;
+    height: 70svh;
+  }
+  .lake .lk {
+    object-fit: cover;
+    object-position: 76% 100%;
+  }
+  .tw {
+    left: 48%;
+    top: 3%;
+    width: 60%;
+  }
+  .rpl {
+    display: none;
+  }
+  .ft {
+    order: 3;
+  }
+}
+@media (max-width: 860px) {
+  .art {
+    width: 112vw;
+    margin: 1rem -6vw 0 auto;
+  }
+  .pg > div:first-child {
+    padding-top: 3rem;
+  }
+}
+@media (max-width: 640px) {
+  nav a:not(.btn) {
+    display: none;
+  }
+  .mn {
+    display: inline-block;
+  }
+}
+.lg {
+  padding: 3.5rem 0;
+  border-top: 1px solid var(--rule);
+}
+.lg h2 {
+  font-size: 30px;
+}
+.lg {
+  background: var(--paper);
+}
+.lg p {
+  max-width: 40em;
+  color: var(--sec);
+}
+#pl {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+#pl img,
+.pp img {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.pp {
+  position: absolute;
+  inset: -10% -10% 0 -30%;
+  pointer-events: none;
+  overflow: visible;
+}
+@media (max-width: 860px) {
+  .ps {
+    min-height: 0;
+    padding-top: 42vw;
+  }
+  .tk {
+    left: -12vw;
+    width: 130vw;
+  }
+  .cd,
+  .ps.r .cd {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: auto;
+    margin: 0 var(--gut);
+  }
+  .tw1 {
+    top: 12rem;
+  }
+  .tg span {
+    font-size: 10px;
+  }
+  .copy p {
+    max-width: none;
+  }
+  .hero {
+    padding-top: calc(20svh + min(25vw, 40svh) * 0.64 + 1.5rem);
+  }
+  .tags {
+    position: relative;
+    top: 0;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    height: calc(100vw * 0.1 + 14rem);
+    margin: 0 0 1.25rem;
+    --tw: 100vw;
+  }
+  .sec,
+  .pg,
+  .ft {
+    grid-template-columns: 1fr;
+  }
+  .sticky {
+    position: relative;
+    top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wi,
+  .ru {
+    transition: none;
+  }
+  .mist {
+    animation: none;
+  }
+}
+
+header .brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+}
+
+header .brand img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+header .brand:hover img {
+  transform: scale(1.08);
+}
+
+/* Hero label */
+.hero .copy .lbl {
+  color: #171717;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-shadow:
+    0 0 5px #e4e4e2,
+    0 0 10px #e4e4e2;
+}
+
+/* Hero heading */
+.hero .copy h1 {
+  color: #101010;
+  font-weight: 400;
+  text-shadow:
+    0 0 8px #e4e4e2,
+    0 0 16px #e4e4e2;
+}
+
+/* Hero description */
+.hero .copy p {
+  color: #202020;
+  font-weight: 500;
+  line-height: 1.65;
+  text-shadow:
+    0 0 5px #e4e4e2,
+    0 0 10px #e4e4e2;
+}
+
+
+/* =========================================
+   THE SILENT CRAFT — 技術
+========================================= */
+
+#skills {
+  --skill_pink: #a96d80;
+  --skill_line: rgba(120, 108, 102, 0.28);
+  position: relative;
+}
+
+/* =========================================
+   SECTION LAYOUT
+========================================= */
+
+#skills .sec {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(3rem, 8vw, 8rem);
+  align-items: start;
+}
+
+#skills .sticky {
+  position: sticky;
+  top: 6rem;
+  align-self: start;
+}
+
+#skills .skills_content {
+  min-width: 0;
+}
+
+/* =========================================
+   CHAPTER LABEL
+========================================= */
+
+#skills .skills_label {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+
+  color: var(--skill_pink);
+  font-family: "Familjen Grotesk", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+#skills .skills_label [lang="ja"] {
+  font-family: "Noto Serif JP", "Yu Mincho", serif;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+}
+
+#skills .skills_label_line {
+  display: block;
+  width: 25px;
+  height: 1px;
+  background: var(--skill_pink);
+  opacity: 0.6;
+}
+
+/* =========================================
+   MAIN TYPOGRAPHY
+========================================= */
+
+#skills h2 {
+  max-width: 10em;
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  line-height: 1.12;
+  font-weight: 400;
+}
+
+#skills .skills_intro {
+  max-width: 28em;
+  margin: 0;
+  color: var(--sec);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+/* =========================================
+   JAPANESE ARTWORK
+========================================= */
+
+#skills .skills_art {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+
+  min-height: 11rem;
+  margin-top: 2rem;
+  isolation: isolate;
+}
+
+#skills .skills_kanji {
+  position: absolute;
+  top: 0;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  color: var(--ink);
+  font-family: "Noto Serif JP", "Yu Mincho", serif;
+  font-size: clamp(5rem, 8vw, 8rem);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+
+  opacity: 0.065;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Original petal and ripple container */
+
+#skills .pd {
+  position: relative;
+  width: 100%;
+  max-width: 18rem;
+  height: 7.5rem;
+  margin: 0 0 1rem;
+}
+
+/* =========================================
+   DESIGN — BUILD — DEPLOY
+========================================= */
+
+#skills .st {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1rem, 3vw, 2.2rem);
+  margin-top: 0.5rem;
+}
+
+#skills .st li {
+  position: relative;
+  padding: 0.5rem 0;
+
+  font-size: 10px;
+  letter-spacing: 0.14em;
+
+  transition:
+    opacity 0.8s ease,
+    color 0.8s ease;
+}
+
+#skills .st li.on {
+  opacity: 1;
+  color: var(--skill_pink);
+}
+
+#skills .st li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 1px;
+  background: var(--skill_pink);
+
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.8s ease;
+}
+
+#skills .st li.on::after {
+  transform: scaleX(1);
+}
+
+/* =========================================
+   SKILL CATEGORIES
+========================================= */
+
+#skills .sl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#skills .sl > li {
+  position: relative;
+  padding: 2rem 0 2.4rem;
+}
+
+/* Chapter numbering */
+
+#skills .skill_meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+
+#skills .skill_number {
+  color: var(--skill_pink);
+  font-family: "Familjen Grotesk", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+}
+
+/* Japanese category labels */
+
+#skills .skill_japanese {
+  color: var(--ink);
+  font-family: "Noto Serif JP", "Yu Mincho", serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+
+  opacity: 0.35;
+  transition: opacity 0.6s ease;
+}
+
+#skills .sl > li:hover .skill_japanese {
+  opacity: 0.75;
+}
+
+/* Skill headings */
+
+#skills .sl h3 {
+  margin: 0 0 0.7rem;
+
+  font-size: clamp(1.65rem, 2.4vw, 2.3rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+/* Skill descriptions */
+
+#skills .sl p {
+  max-width: 34em;
+  margin: 0;
+
+  color: var(--sec);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+/* =========================================
+   BORDERLESS TECHNOLOGY NAMES
+========================================= */
+
+#skills .skill_tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  column-gap: 0.7rem;
+  row-gap: 0.6rem;
+
+  margin-top: 1.25rem;
+}
+
+#skills .skill_tags span {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+
+  color: var(--sec);
+  font-family: "Familjen Grotesk", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+
+  cursor: default;
+  transition: color 0.4s ease;
+}
+
+/* Sakura dot separators */
+
+#skills .skill_tags span:not(:first-child)::before {
+  content: "";
+  display: inline-block;
+
+  width: 3px;
+  height: 3px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: var(--skill_pink);
+  opacity: 0.8;
+}
+
+#skills .skill_tags span:hover {
+  color: var(--skill_pink);
+}
+
+/* =========================================
+   ANIMATED DIVIDERS
+========================================= */
+
+#skills .ru {
+  background: var(--skill_line);
+}
+
+/* Reuse the original .ru.in scroll trigger */
+
+#skills .ru.in ~ .skill_meta {
+  animation: silent_craft_reveal 0.9s ease both;
+}
+
+#skills .ru.in ~ .skill_tags {
+  animation: silent_craft_reveal 1s ease 0.15s both;
+}
+
+@keyframes silent_craft_reveal {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   TABLET AND MOBILE
+========================================= */
+
+@media (max-width: 860px) {
+
+  #skills .sec {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+
+  #skills .sticky {
+    position: relative;
+    top: 0;
+  }
+
+  #skills h2 {
+    max-width: 12em;
+    font-size: clamp(2.3rem, 7vw, 3.4rem);
+  }
+
+  #skills .skills_intro {
+    max-width: 100%;
+  }
+
+  #skills .skills_art {
+    min-height: 10rem;
+    margin-top: 1.5rem;
+  }
+
+  #skills .skills_kanji {
+    font-size: 6rem;
+  }
+
+  #skills .sl > li {
+    padding: 1.8rem 0 2rem;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  #skills .skills_label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  #skills .skills_intro {
+    font-size: 14px;
+  }
+
+  #skills .skill_tags {
+    column-gap: 0.55rem;
+    row-gap: 0.5rem;
+  }
+
+  #skills .skill_tags span {
+    gap: 0.55rem;
+    font-size: 11px;
+  }
+
+  #skills .skill_japanese {
+    font-size: 14px;
+  }
+
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #skills .skill_tags span,
+  #skills .skill_japanese,
+  #skills .st li,
+  #skills .st li::after {
+    transition: none;
+  }
+
+  #skills .ru.in ~ .skill_meta,
+  #skills .ru.in ~ .skill_tags {
+    animation: none;
+  }
+
+}
+/* Technology names */
+
+#skills .skill_tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.2rem;
+}
+
+#skills .skill_tags span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.6;
+  transition: color 0.3s ease;
+}
+
+#skills .skill_tags span:not(:first-child)::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #a96d80;
+}
+
+#skills .skill_tags span:hover {
+  color: #a96d80;
+}
+
+
+/* =========================================
+   PROFILE — BEYOND THE CODE
+========================================= */
+
+#profile {
+  --profile_pink: #a96d80;
+  --profile_line: rgba(125, 105, 100, 0.3);
+}
+
+/* Profile content */
+
+#profile .profile_content {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+/* Chapter label */
+
+#profile .profile_label {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+
+  margin-bottom: 1.5rem;
+
+  color: var(--profile_pink);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+#profile .profile_label [lang="ja"] {
+  font-family: "Noto Serif JP", "Yu Mincho", serif;
+  font-size: 14px;
+}
+
+#profile .profile_label_line {
+  width: 25px;
+  height: 1px;
+  background: var(--profile_pink);
+  opacity: 0.6;
+}
+
+/* Main heading */
+
+#profile .profile_content h2 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+/* Biography */
+
+#profile .profile_bio {
+  max-width: 34rem;
+  margin-top: 1.5rem;
+}
+
+#profile .profile_bio p {
+  margin: 0 0 1rem;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+#profile .profile_bio p:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   KAIZEN — 改善
+========================================= */
+
+#profile .profile_kaizen {
+  position: relative;
+  margin: 2rem 0;
+  padding-left: 1.2rem;
+  border-left: 1px solid var(--profile_pink);
+}
+
+#profile .kaizen_heading {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.6rem;
+}
+
+#profile .kaizen_japanese {
+  font-family: "Noto Serif JP", "Yu Mincho", serif;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--profile_pink);
+}
+
+#profile .kaizen_line {
+  width: 20px;
+  height: 1px;
+  background: var(--profile_pink);
+  opacity: 0.6;
+}
+
+#profile .kaizen_name {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--ink, #222);
+}
+
+#profile .kaizen_quote {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+  color: #75645e;
+  line-height: 1.7;
+}
+
+/* =========================================
+   PROFILE BUTTONS
+========================================= */
+
+#profile .profile_actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.8rem;
+}
+
+/* Secondary resume button */
+
+#profile .profile_resume {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+
+  min-height: 53px;
+  padding: 0 1.4rem;
+
+  border: 1px solid var(--profile_line);
+  color: var(--ink, #222);
+  background: transparent;
+
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  transition:
+    color 0.4s ease,
+    border-color 0.4s ease,
+    background 0.4s ease;
+}
+
+#profile .profile_resume:hover {
+  border-color: var(--profile_pink);
+  color: var(--profile_pink);
+  background: rgba(169, 109, 128, 0.05);
+}
+
+#profile .profile_resume span:last-child {
+  transition: transform 0.4s ease;
+}
+
+#profile .profile_resume:hover span:last-child {
+  transform: translate(3px, -3px);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 860px) {
+
+  #profile .profile_content h2 {
+    font-size: clamp(2.3rem, 7vw, 3.4rem);
+  }
+
+  #profile .profile_bio {
+    max-width: 100%;
+  }
+
+  #profile .profile_bio p {
+    font-size: 14px;
+  }
+
+  #profile .profile_kaizen {
+    margin: 1.8rem 0;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  #profile .profile_label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  #profile .kaizen_japanese {
+    font-size: 28px;
+  }
+
+  #profile .kaizen_name {
+    font-size: 19px;
+  }
+
+  #profile .profile_actions {
+    gap: 0.7rem;
+  }
+
+  #profile .profile_resume {
+    gap: 1.2rem;
+    padding: 0 1rem;
+  }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #profile .profile_resume,
+  #profile .profile_resume span:last-child {
+    transition: none;
+  }
+
+  #profile .profile_resume:hover span:last-child {
+    transform: none;
+  }
+
+}
+/* =========================================
+   PROFILE TO CONTACT — SMOOTH TRANSITION
+========================================= */
+
+#profile.pf {
+  padding-bottom: clamp(3rem, 5vw, 5rem);
+}
+
+.dk {
+  height: clamp(80px, 12vh, 140px);
+  margin: 0;
+  background: linear-gradient(
+    to bottom,
+    #f1ebe7 0%,
+    #a29b98 35%,
+    #202020 100%
+  );
+  filter: none;
+}
+
+#contact.ct {
+  margin-top: 0;
+  display: flow-root;
+
+  --lt: clamp(2rem, 4vw, 4rem);
+  --tt: clamp(5rem, 10vw, 10rem);
+}
+
+/* Mobile */
+
+@media (max-width: 860px) {
+  #profile.pf {
+    padding-bottom: 2rem;
+  }
+
+  .dk {
+    height: 80px;
+  }
+}
+
+
+/* =========================================
+   THE FINAL CHAPTER — 最終章
+========================================= */
+
+#contact.ct {
+  --footer_pink: #cf91a4;
+  --footer_dark: #0b0b0c;
+  --footer_text: #e4e4e2;
+
+  position: relative;
+  display: block;
+  isolation: isolate;
+  margin-top: 0;
+  padding: 0;
+  background: var(--footer_dark);
+  color: var(--footer_text);
+  overflow: hidden;
+}
+
+/* =========================================
+   LAKE ARTWORK
+========================================= */
+
+#contact .lake {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: clamp(460px, 50vw, 760px);
+  margin: 0;
+  aspect-ratio: auto;
+  overflow: hidden;
+}
+
+#contact .lake .lk {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+/* Seamless transition into footer */
+
+#contact .lake::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  background: linear-gradient(
+    to bottom,
+    transparent 45%,
+    rgba(11, 11, 12, 0.2) 65%,
+    rgba(11, 11, 12, 0.8) 90%,
+    #0b0b0c 100%
+  );
+
+  pointer-events: none;
+}
+
+/* =========================================
+   CONTACT SECTION
+========================================= */
+
+#contact .cc {
+  position: relative;
+  inset: auto;
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  min-height: clamp(460px, 50vw, 760px);
+  padding: 4rem var(--gut) 8rem;
+  box-sizing: border-box;
+}
+
+/* Contrast behind contact text */
+
+#contact .cc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: linear-gradient(
+    90deg,
+    rgba(11, 11, 12, 0.85),
+    rgba(11, 11, 12, 0.55) 32%,
+    transparent 72%
+  );
+
+  opacity: 1;
+  filter: none;
+  pointer-events: none;
+}
+
+/* Chapter label */
+
+#contact .footer_chapter {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+
+  margin-bottom: 1.5rem;
+
+  color: var(--footer_pink);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+#contact .footer_chapter [lang="ja"] {
+  font-family: "Noto Sans JP", serif;
+  font-size: 14px;
+}
+
+#contact .footer_chapter_line {
+  width: 25px;
+  height: 1px;
+  background: var(--footer_pink);
+  opacity: 0.6;
+}
+
+/* Contact heading */
+
+#contact .cc h2 {
+  max-width: 12em;
+  margin: 0;
+
+  color: var(--footer_text);
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+#contact .cc p {
+  max-width: 28rem;
+  margin: 1.5rem 0 0;
+
+  color: #dedbd9;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Email contact button */
+
+#contact .cc .btn {
+  margin-top: 2rem;
+
+  background: #e4e4e2;
+  color: #0b0b0c;
+
+  transition:
+    background 0.4s ease,
+    color 0.4s ease;
+}
+
+#contact .cc .btn:hover {
+  background: var(--footer_pink);
+  color: #0b0b0c;
+}
+
+/* =========================================
+   MAIN FOOTER
+========================================= */
+
+#contact .ft {
+  position: relative;
+  z-index: 4;
+  isolation: isolate;
+
+  margin: 0;
+  padding: 3rem var(--gut) 1.8rem;
+
+  background: var(--footer_dark);
+  color: #a8a8a6;
+}
+
+/* Japanese background watermark */
+
+#contact .footer_japanese {
+  position: absolute;
+  right: 3%;
+  bottom: 4rem;
+  z-index: -1;
+
+  font-family: "Noto Sans JP", serif;
+  font-size: clamp(7rem, 17vw, 17rem);
+  font-weight: 400;
+  line-height: 1;
+
+  color: #e4e4e2;
+  opacity: 0.035;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Footer grid */
+
+#contact .ft__in {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: start;
+  gap: clamp(3rem, 8vw, 8rem);
+}
+
+/* =========================================
+   PERSONAL IDENTITY
+========================================= */
+
+#contact .ft__id {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.4rem;
+}
+
+#contact .footer_identity {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+/* Custom SVG logo */
+
+#contact .footer_logo {
+  display: block;
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+
+  transition: transform 0.7s ease;
+}
+
+#contact .footer_identity:hover .footer_logo {
+  transform: rotate(-5deg);
+}
+
+#contact .footer_name {
+  margin: 0;
+
+  color: #e4e4e2;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+#contact .footer_role {
+  display: block;
+  margin-top: 0.3rem;
+
+  color: #aaa8a6;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+#contact .footer_description {
+  margin: 0;
+
+  color: #aaa8a6;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   SOCIAL LINKS
+========================================= */
+
+#contact .footer_social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+#contact .footer_social a {
+  padding-bottom: 4px;
+
+  border-bottom: 1px solid #494344;
+
+  color: #e4e4e2;
+  font-size: 13px;
+  text-decoration: none;
+
+  transition:
+    color 0.4s ease,
+    border-color 0.4s ease;
+}
+
+#contact .footer_social a:hover {
+  color: var(--footer_pink);
+  border-color: var(--footer_pink);
+}
+
+/* =========================================
+   FOOTER NAVIGATION
+========================================= */
+
+#contact .ft__nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+#contact .footer_column {
+  padding-left: 1.5rem;
+  border-left: 1px solid rgba(228, 228, 226, 0.12);
+}
+
+#contact .footer_column .lbl {
+  color: var(--footer_pink);
+  font-size: 11px;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+#contact .footer_column ul {
+  display: grid;
+  gap: 0.9rem;
+
+  margin: 1.4rem 0 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+#contact .footer_column li {
+  color: #bcbab8;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#contact .footer_column a {
+  position: relative;
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+
+  transition:
+    color 0.4s ease,
+    transform 0.4s ease;
+}
+
+#contact .footer_column a:hover {
+  color: var(--footer_pink);
+  transform: translateX(5px);
+}
+
+/* =========================================
+   COPYRIGHT AND LEGAL LINKS
+========================================= */
+
+#contact .ft__legal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+
+  border-top: 1px solid rgba(228, 228, 226, 0.12);
+}
+
+#contact .footer_copyright {
+  color: #a09d9b;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+
+#contact .footer_copyright .ft__small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.2rem;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+  color: #a09d9b;
+  font-size: 11px;
+}
+
+#contact .footer_copyright .ft__small li::after {
+  content: none;
+}
+
+#contact .footer_copyright a {
+  color: inherit;
+  text-decoration: none;
+
+  transition: color 0.4s ease;
+}
+
+#contact .footer_copyright a:hover {
+  color: var(--footer_pink);
+}
+
+/* Kaizen signature */
+
+#contact .footer_signature {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+
+  color: #a09d9b;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-style: italic;
+}
+
+#contact .footer_signature [lang="ja"] {
+  color: var(--footer_pink);
+  font-family: "Noto Sans JP", serif;
+  font-size: 17px;
+  font-style: normal;
+}
+
+/* =========================================
+   BACK TO TOP BUTTON
+========================================= */
+
+#contact .back_top {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 46px;
+  height: 46px;
+  padding: 0;
+
+  border: 1px solid rgba(207, 145, 164, 0.5);
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--footer_pink);
+  cursor: pointer;
+
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease,
+    color 0.4s ease;
+}
+
+#contact .back_top svg {
+  transition: transform 0.4s ease;
+}
+
+#contact .back_top:hover {
+  background: var(--footer_pink);
+  border-color: var(--footer_pink);
+  color: #0b0b0c;
+}
+
+#contact .back_top:hover svg {
+  transform: translateY(-3px);
+}
+
+/* Keyboard accessibility */
+
+#contact a:focus-visible,
+#contact button:focus-visible {
+  outline: 2px solid var(--footer_pink);
+  outline-offset: 5px;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 860px) {
+
+  #contact .ft__in {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  #contact .ft__nav {
+    max-width: 36rem;
+  }
+
+  #contact .footer_japanese {
+    font-size: 12rem;
+  }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 599px) {
+
+  #contact .lake {
+    height: 580px;
+  }
+
+  #contact .lake .lk {
+    object-position: 76% bottom;
+  }
+
+  #contact .cc {
+    min-height: 580px;
+    justify-content: flex-start;
+    padding-top: 4rem;
+    padding-bottom: 3rem;
+  }
+
+  #contact .cc::before {
+    background: linear-gradient(
+      to bottom,
+      rgba(11, 11, 12, 0.7),
+      rgba(11, 11, 12, 0.25) 60%,
+      transparent 90%
+    );
+  }
+
+  #contact .cc h2 {
+    font-size: clamp(2.6rem, 9vw, 3.5rem);
+  }
+
+  #contact .cc p {
+    font-size: 14px;
+    max-width: 90%;
+  }
+
+  #contact .footer_chapter {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+  }
+
+  #contact .ft {
+    padding-top: 2rem;
+  }
+
+  #contact .footer_logo {
+    width: 55px;
+    height: 55px;
+  }
+
+  #contact .footer_name {
+    font-size: 28px;
+  }
+
+  #contact .ft__nav {
+    gap: 1rem;
+  }
+
+  #contact .footer_column {
+    padding-left: 1rem;
+  }
+
+  #contact .footer_column li {
+    font-size: 12px;
+  }
+
+  #contact .footer_japanese {
+    font-size: 9rem;
+  }
+
+  #contact .ft__legal {
+    gap: 1.2rem;
+  }
+
+  #contact .footer_copyright {
+    flex: 1;
+  }
+
+  #contact .footer_signature {
+    order: 3;
+    width: 100%;
+  }
+
+  #contact .back_top {
+    width: 42px;
+    height: 42px;
+  }
+
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #contact .ft *,
+  #contact .back_top svg {
+    transition: none;
+  }
+
+  #contact .ft a:hover,
+  #contact .footer_identity:hover .footer_logo,
+  #contact .back_top:hover svg {
+    transform: none;
+  }
+
+}

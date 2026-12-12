@@ -1,0 +1,843 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <title>Abhishek · Backend developer, Python and Go</title>
+
+    <meta name="theme-color" content="#E4E4E2" />
+
+    <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg" />
+
+    <meta property="og:title" content="Abhishek · Backend developer, Python and Go" />
+
+    <meta
+      property="og:description"
+      content="Backend developer in Indore building APIs and services with Python, FastAPI, Django and Go."
+    />
+
+    <meta property="og:type" content="website" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Abhishek Vishwakarma",
+        "alternateName": "Abhi",
+        "jobTitle": "Backend developer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Indore",
+          "addressCountry": "IN"
+        },
+        "sameAs": ["https://github.com/Maximus-Abhi"]
+      }
+    </script>
+
+    <meta
+      name="description"
+      content="Backend developer in Indore working with Python, FastAPI, Django and Go."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=Manrope:wght@400;500&family=Noto+Sans+JP:wght@500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/styles.css?v=4" />
+  </head>
+
+  <body>
+
+    <noscript>
+      <style>
+        .ldr {
+          display: none;
+        }
+      </style>
+    </noscript>
+
+    <!-- Loading animation -->
+
+    <div class="ldr2" id="ldr2" aria-hidden="true"></div>
+
+    <div class="ldr" id="ldr" role="status" aria-live="polite">
+      <span class="ldr__w" id="ldw"></span>
+    </div>
+
+    <div id="pl" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+
+    <header>
+      <a class="brand" href="#top" aria-label="Abhi Home">
+        <img src="assets/img/logo.svg" alt="ABHI" />
+      </a>
+
+      <nav>
+        <a href="#top">Home</a>
+        <a href="#work">Work</a>
+        <a href="#profile">Profile</a>
+        <a href="#skills">Skills</a>
+        <a class="btn nb" href="#contact">Contact</a>
+
+        <button
+          class="mn"
+          id="mn"
+          aria-expanded="false"
+          aria-controls="mp"
+        >
+          Menu
+        </button>
+      </nav>
+    </header>
+
+    <!-- Mobile navigation -->
+
+    <div class="mp" id="mp" hidden>
+      <a href="#top">Home</a>
+      <a href="#work">Work</a>
+      <a href="#profile">Profile</a>
+      <a href="#skills">Skills</a>
+    </div>
+
+    <main id="top">
+
+      <!--HERO SECTION-->
+
+      <div class="hero" id="hero">
+
+        <div class="scene" aria-hidden="true">
+
+          <div class="ly" data-y=".06">
+            <img
+              data-a="far"
+              class="far"
+              style="--d: 0.1s"
+              alt=""
+            />
+          </div>
+
+          <div class="ly" id="wl" data-y=".1">
+            <div class="word">Abhi</div>
+          </div>
+
+          <div class="ly" data-y=".14">
+            <img
+              data-a="mid"
+              class="mid"
+              style="--d: 0.5s"
+              alt=""
+            />
+          </div>
+
+          <div class="ly" data-y=".2" aria-hidden="true">
+            <i class="mist m1"></i>
+            <i class="mist m2"></i>
+          </div>
+
+          <div class="ly" data-x="-.34" data-y=".1">
+            <img
+              data-a="near-left-half-v2"
+              class="nl"
+              style="--d: 0.9s"
+              alt=""
+            />
+          </div>
+
+          <div class="ly" data-x=".34" data-y=".1">
+            <img
+              data-a="near-right-half-v2"
+              class="nr"
+              style="--d: 1.1s"
+              alt=""
+            />
+          </div>
+
+          <div class="ly" data-x=".14" data-y=".5">
+            <img
+              data-a="branch-soft-v2"
+              class="br"
+              style="--d: 1.7s"
+              alt=""
+            />
+          </div>
+
+          <div class="lf" id="hl"></div>
+
+        </div>
+
+        <div class="tags" id="tags" aria-label="Focus areas">
+
+          <svg class="tbr" viewBox="0 0 400 60" aria-hidden="true">
+
+            <path
+              d="M0 6C110 12 230 20 400 38"
+              fill="none"
+              stroke="var(--ink)"
+              stroke-width="3.4"
+              stroke-linecap="round"
+            />
+
+            <path
+              d="M300 28l30-14M340 33l22 10M388 38l12-8"
+              fill="none"
+              stroke="var(--ink)"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+
+          </svg>
+
+        </div>
+
+        <div class="copy">
+
+          <span class="lbl">
+            Backend developer · Indore
+          </span>
+
+          <h1 class="sp">
+            Backend systems that stay quiet and keep working
+          </h1>
+
+          <p>
+            I'm Abhishek , a backend developer focused on building scalable APIs, efficient databases and reliable services using Python and Go. I enjoy solving complex problems and turning ideas into software that works.
+          </p>
+
+          <a class="btn ar" href="#contact">
+            <span>Let’s talk</span>
+            <span>↗</span>
+          </a>
+
+        </div>
+
+        <button class="skip" id="skip">Skip</button>
+
+      </div>
+
+      <!--WORK SECTION-->
+
+      <section id="work">
+
+        <div class="wrap">
+
+          <div class="wh">
+
+            <h2 class="sp">Work</h2>
+
+            <p class="intro">
+              Projects I designed, built and run.
+              Every one links to something you can open.
+            </p>
+
+          </div>
+
+          <div class="bw">
+
+            <img
+              data-a="pond-band"
+              class="band"
+              alt=""
+            />
+
+            <img
+              data-a="ripple-1"
+              class="rp"
+              alt=""
+            />
+
+          </div>
+
+        </div>
+
+        <div id="list"></div>
+
+      </section>
+
+      <!--SKILLS — THE SILENT CRAFT-->
+
+      <section id="skills">
+
+        <div class="wrap sec">
+
+          <div class="sticky">
+
+            <span class="skills_label">
+              <span lang="ja">技術</span>
+              <span class="skills_label_line"></span>
+              The Silent Craft
+            </span>
+
+            <h2 class="sp">
+              Engineering beneath the surface.
+            </h2>
+
+            <p class="skills_intro">
+              From the first API contract to the final deployment.
+              I build systems designed to work quietly and reliably.
+            </p>
+
+            <div class="skills_art">
+
+              <span
+                class="skills_kanji"
+                lang="ja"
+                aria-hidden="true"
+              >
+                技術
+              </span>
+
+              <div class="pd" id="pd">
+
+                <div class="wt" id="wt">
+
+                  <img data-a="ripple-1" class="r1" alt="" />
+                  <img data-a="ripple-2" class="r2" alt="" />
+                  <img data-a="ripple-3" class="r3" alt="" />
+
+                </div>
+
+                <div class="pm" id="pm">
+                  <img id="pmi" alt="" />
+                </div>
+
+                <div class="pt" id="pt">
+                  <img id="pti" alt="" />
+                </div>
+
+              </div>
+
+            </div>
+
+            <ol class="st" id="st">
+              <li>Design</li>
+              <li>Build</li>
+              <li>Deploy</li>
+            </ol>
+
+          </div>
+
+          <div class="skills_content">
+
+            <ul class="sl">
+
+              <!-- Backend engineering -->
+
+              <li>
+
+                <div class="ru t"></div>
+
+                <div class="skill_meta">
+                  <span class="skill_number">01 /</span>
+                  <span class="skill_japanese" lang="ja">構築</span>
+                </div>
+
+                <h3 class="sp">Backend engineering</h3>
+
+                <p>
+                  Reliable services and maintainable application
+                  architecture, built around clean and efficient code.
+                </p>
+
+                <div class="skill_tags">
+                  <span>Python</span>
+                  <span>Go</span>
+                  <span>FastAPI</span>
+                  <span>Django REST</span>
+                </div>
+
+              </li>
+
+              <!-- Database engineering -->
+
+              <li>
+
+                <div class="ru t"></div>
+
+                <div class="skill_meta">
+                  <span class="skill_number">02 /</span>
+                  <span class="skill_japanese" lang="ja">データ</span>
+                </div>
+
+                <h3 class="sp">Database engineering</h3>
+
+                <p>
+                  Thoughtful schemas, efficient queries and data integrity.
+                  Making every database operation count.
+                </p>
+
+                <div class="skill_tags">
+                  <span>PostgreSQL</span>
+                  <span>MySQL</span>
+                  <span>MongoDB</span>
+                  <span>SQLAlchemy</span>
+                  <span>SQL</span>
+                </div>
+
+              </li>
+
+              <!-- API architecture -->
+
+              <li>
+
+                <div class="ru t"></div>
+
+                <div class="skill_meta">
+                  <span class="skill_number">03 /</span>
+                  <span class="skill_japanese" lang="ja">設計</span>
+                </div>
+
+                <h3 class="sp">API architecture</h3>
+
+                <p>
+                  Secure, structured interfaces that connect systems
+                  through thoughtful design and clear contracts.
+                </p>
+
+                <div class="skill_tags">
+                  <span>REST APIs</span>
+                  <span>JWT</span>
+                  <span>OpenAPI</span>
+                  <span>Pydantic</span>
+                </div>
+
+              </li>
+
+              <!-- Cloud and infrastructure -->
+
+              <li>
+
+                <div class="ru t"></div>
+
+                <div class="skill_meta">
+                  <span class="skill_number">04 /</span>
+                  <span class="skill_japanese" lang="ja">運用</span>
+                </div>
+
+                <h3 class="sp">Cloud &amp; infrastructure</h3>
+
+                <p>
+                  Taking applications from development to deployment
+                  through containerization and cloud infrastructure.
+                </p>
+
+                <div class="skill_tags">
+                  <span>AWS</span>
+                  <span>Docker</span>
+                  <span>EC2</span>
+                  <span>S3</span>
+                  <span>IAM</span>
+                  <span>DynamoDB</span>
+                  <span>Git</span>
+                </div>
+
+                <div class="ru b"></div>
+
+              </li>
+
+            </ul>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!--PROFILE — BEYOND THE CODE-->
+
+      <section id="profile" class="pf">
+
+        <div class="wrap pg">
+
+          <div class="profile_content">
+
+            <div class="profile_label">
+
+              <span lang="ja">人間</span>
+              <span class="profile_label_line"></span>
+              Beyond the Code
+
+            </div>
+
+            <h2 class="sp">
+              A quiet mind.<br />
+              A curious engineer.
+            </h2>
+
+            <div class="ru t"></div>
+
+            <div class="profile_bio">
+
+              <p>
+                I'm Abhishek Vishwakarma,
+                a backend developer drawn to the engineering
+                behind the experiences we use every day.
+              </p>
+
+              <p>
+                My experience spans API development, database
+                optimization and backend services. I enjoy
+                understanding how systems work, simplifying
+                complexity and building software with purpose.
+              </p>
+
+              <p>
+                Beyond technology, I'm drawn to culture
+                and the philosophy of continuous improvement.
+              </p>
+
+            </div>
+
+            <!-- Kaizen philosophy -->
+
+            <div class="profile_kaizen">
+
+              <div class="kaizen_heading">
+
+                <span class="kaizen_japanese" lang="ja">改善</span>
+                <span class="kaizen_line"></span>
+                <span class="kaizen_name">Kaizen</span>
+
+              </div>
+
+              <span class="kaizen_quote">
+                Small improvements. Every single day.
+              </span>
+
+            </div>
+
+            <!-- Profile links -->
+
+            <div class="profile_actions">
+
+              <a
+                class="btn ar"
+                href="https://github.com/Maximus-Abhi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>View GitHub</span>
+                <span>↗</span>
+              </a>
+
+              <a
+                class="profile_resume"
+                href="assets/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Résumé</span>
+                <span>↗</span>
+              </a>
+
+            </div>
+
+            <!-- Original JavaScript compatibility -->
+
+            <div hidden>
+              <b id="cnt">0</b>
+            </div>
+
+          </div>
+
+          <!-- Original tree and samurai artwork -->
+
+          <div class="art" id="art">
+
+            <img
+              data-a="tree"
+              class="tree"
+              id="tree"
+              alt=""
+            />
+
+            <div class="pp" id="pp"></div>
+
+            <div class="sit" id="sit">
+
+              <img
+                data-a="med-far-closed"
+                class="cl"
+                alt=""
+              />
+
+              <img
+                data-a="med-far-open"
+                class="op"
+                alt=""
+              />
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- Profile to contact transition -->
+
+      <div class="dk" aria-hidden="true"></div>
+
+      <!--CONTACT — THE FINAL CHAPTER-->
+
+      <section id="contact" class="ct">
+
+        <!-- Original lake artwork -->
+
+        <div class="lake">
+
+          <img
+            data-a="lake-d"
+            class="lk"
+            alt=""
+          />
+
+          <img
+            data-a="twig-1"
+            class="tw"
+            id="tw"
+            alt=""
+          />
+
+          <div
+            class="rpl"
+            id="rpl"
+            aria-hidden="true"
+          ></div>
+
+        </div>
+
+        <!-- Contact content -->
+
+        <div class="cc">
+
+          <div class="footer_chapter">
+
+            <span lang="ja">最終章</span>
+            <span class="footer_chapter_line"></span>
+            The Final Chapter
+
+          </div>
+
+          <h2 class="sp">
+            It starts with<br />
+            a message.
+          </h2>
+
+          <p class="rv">
+            Whether it’s a project, a role, or an idea —
+            I’d love to hear from you.
+          </p>
+
+          <!-- Email contact button -->
+
+          <a
+            class="btn ar rv"
+            href="mailto:YOUR_EMAIL@gmail.com?subject=Let%27s%20Connect"
+          >
+            <span>Let’s talk</span>
+            <span>↗</span>
+          </a>
+
+        </div>
+
+        <!--FOOTER-->
+
+        <footer class="ft">
+
+          <!-- Japanese watermark -->
+
+          <div
+            class="footer_japanese"
+            lang="ja"
+            aria-hidden="true"
+          >
+            静寂
+          </div>
+
+          <div class="ft__in">
+
+            <!-- Personal identity -->
+
+            <div class="ft__id">
+
+              <div class="footer_identity">
+
+                <img
+                  src="assets/img/logo.svg"
+                  class="footer_logo"
+                  alt="Abhi logo"
+                />
+
+                <div>
+
+                  <h3 class="footer_name">Abhishek</h3>
+
+                  <span class="footer_role">
+                    Backend Engineer
+                  </span>
+
+                </div>
+
+              </div>
+
+              <p class="footer_description">
+                Built with intention.<br />
+                Refined with curiosity.
+              </p>
+
+              <!-- Social links -->
+
+              <div class="footer_social">
+
+                <a
+                  href="https://github.com/Maximus-Abhi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub ↗
+                </a>
+
+                <a
+                  href="assets/resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Résumé ↗
+                </a>
+
+                <a href="mailto:YOUR_EMAIL@gmail.com">
+                  Email ↗
+                </a>
+
+              </div>
+
+            </div>
+
+            <!-- Footer navigation -->
+
+            <div class="ft__nav">
+
+              <div class="footer_column">
+
+                <span class="lbl">Explore</span>
+
+                <ul>
+                  <li><a href="#work">Work</a></li>
+                  <li><a href="#skills">Skills</a></li>
+                  <li><a href="#profile">Profile</a></li>
+                  <li><a href="#contact">Contact</a></li>
+                </ul>
+
+              </div>
+
+              <div class="footer_column">
+
+                <span class="lbl">Expertise</span>
+
+                <ul>
+                  <li>Python &amp; Go</li>
+                  <li>Backend systems</li>
+                  <li>Database engineering</li>
+                  <li>Cloud infrastructure</li>
+                </ul>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Copyright and legal links -->
+
+          <div class="ft__legal">
+
+            <div class="footer_copyright">
+
+              <ul class="ft__small">
+
+                <li>
+                  © <span id="footer_year">2026</span>
+                  Abhishek Vishwakarma
+                </li>
+
+                <li>
+                  <a href="#terms">Terms of use</a>
+                </li>
+
+                <li>
+                  <a href="#privacy">Privacy</a>
+                </li>
+
+              </ul>
+
+            </div>
+
+            <div class="footer_signature">
+
+              <span lang="ja">改善</span>
+
+              Always a student of the craft.
+
+            </div>
+
+            <!-- Back to top -->
+
+            <button
+              class="back_top"
+              id="back_top"
+              type="button"
+              aria-label="Back to top"
+              title="Back to top"
+            >
+
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+
+                <path
+                  d="M12 19V5M5 12L12 5L19 12"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+              </svg>
+
+            </button>
+
+          </div>
+
+        </footer>
+
+      </section>
+
+                </p>
+
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- Original JavaScript files -->
+
+    <script src="js/assets.js"></script>
+    <script src="js/projects.js"></script>
+    <script src="js/main.js"></script>
+
+  </body>
+
+</html>
